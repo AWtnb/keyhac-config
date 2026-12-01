@@ -1,6 +1,6 @@
 import webbrowser
 
-from keyhac import ChooserAction, ShowClipboardTools  # ty: ignore[unresolved-import]
+from keyhac import ShowClipboardTools  # ty: ignore[unresolved-import]
 from lib import clipboard
 from lib.text_utils.commands import CLIPBOARD_FORMAT_COMMANDS
 from lib.text_utils.misc import (
@@ -16,25 +16,21 @@ def bind(keymap, kt) -> None:
 
     clipboard.setup(keymap)
 
-    class ChoosePasteFormat(ChooserAction):
-        def list_items(self):
-            return [
-                ("", "Just Strip", False, False),
-                ("", "Strip + Remove whitespace", True, False),
-                ("", "Strip + Remove linebreak", False, True),
-                ("", "Strip + Remove whitespace and linebreak", True, True),
-            ]
+    kt["U0-V"] = clipboard.Paste()
 
-        def on_chosen(self, item, _):
-            _icon, _label, no_space, as_single_line = item
-            cleaner = make_str_cleaner(no_space, as_single_line)
-            clipboard.Paste(format_func=cleaner)()
+    def bind_cleanup_paster(key_table, key):
+        for mod1, no_space in {
+            "": False,
+            "C-": True,
+        }.items():
+            for mod2, as_single_line in {
+                "": False,
+                "S-": True,
+            }.items():
+                cleaner = make_str_cleaner(no_space, as_single_line)
+                key_table[mod1 + mod2 + key] = clipboard.Paste(format_func=cleaner)
 
-    kt_paste = keymap.define_keytable(name="Paste as ...")
-    kt_paste["U0-V"] = clipboard.Paste()
-    kt_paste["Space"] = clipboard.Paste()
-    kt_paste["V"] = ChoosePasteFormat()
-    kt["U0-V"] = kt_paste
+    bind_cleanup_paster(kt, "U1-V")
 
     # paste with quote mark
     kt["U1-Q"] = clipboard.Paste(format_func=lambda s: "\n" + simple_quote(s) + "\n\n")
