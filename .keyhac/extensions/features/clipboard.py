@@ -16,15 +16,13 @@ def bind(keymap, kt) -> None:
 
     clipboard.setup(keymap)
 
-    kt["U0-V"] = clipboard.Paste()
-
     class ChoosePasteFormat(ChooserAction):
         def list_items(self):
             return [
-                ("", "just strip", False, False),
-                ("", "strip + remove whitespace", True, False),
-                ("", "strip + remove linebreak", False, True),
-                ("", "strip + remove whitespace and linebreak", True, True),
+                ("", "Just Strip", False, False),
+                ("", "Strip + Remove whitespace", True, False),
+                ("", "Strip + Remove linebreak", False, True),
+                ("", "Strip + Remove whitespace and linebreak", True, True),
             ]
 
         def on_chosen(self, item, _):
@@ -32,7 +30,11 @@ def bind(keymap, kt) -> None:
             cleaner = make_str_cleaner(no_space, as_single_line)
             clipboard.Paste(format_func=cleaner)()
 
-    kt["U1-V"] = ChoosePasteFormat()
+    kt_paste = keymap.define_keytable(name="Paste as ...")
+    kt_paste["U0-V"] = clipboard.Paste()
+    kt_paste["Space"] = clipboard.Paste()
+    kt_paste["V"] = ChoosePasteFormat()
+    kt["U0-V"] = kt_paste
 
     # paste with quote mark
     kt["U1-Q"] = clipboard.Paste(format_func=lambda s: "\n" + simple_quote(s) + "\n\n")
