@@ -10,7 +10,6 @@ from keyhac import (  # ty: ignore[unresolved-import]
     PlaybackRecordedKeys,
     ShowClipboardHistory,
     ThreadedAction,
-    ToggleRecordingKeys,
 )
 
 
@@ -20,9 +19,14 @@ def bind(keymap, kt) -> None:
     kt["LC-LS-X"] = ShowClipboardHistory()
 
     # keyboard macro
-    kt["U0-0"] = ToggleRecordingKeys()
+    def toggle_recording_macro():
+        replay_buffer = keymap.replay_buffer
+        replay_buffer.toggle_recording()
+        message = "recording" if replay_buffer.recording else "recording stopped"
+        keymap.pop_balloon("KeyRecording", message, 2.0)
+
+    kt["U0-0"] = toggle_recording_macro
     kt["U1-0"] = PlaybackRecordedKeys()
-    kt["U1-F4"] = PlaybackRecordedKeys()
 
     # mouse scroll
     kt["U1-Up"] = MouseWheel(1.0)
@@ -97,6 +101,7 @@ def bind(keymap, kt) -> None:
 
         def finished(self, _) -> None:
             keymap.configure()
+            keymap.pop_balloon("LazyReload", "config reloaded", 2.0)
 
     kt["U1-F12"] = LazyReload()
 
