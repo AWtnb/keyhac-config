@@ -26,7 +26,7 @@ def bind(keymap, kt) -> None:
         keymap.pop_balloon("KeyRecording", message, 2.0)
 
     kt["U0-0"] = toggle_recording_macro
-    kt["U1-0"] = PlaybackRecordedKeys()
+    kt["U1-F4"] = PlaybackRecordedKeys()
 
     # mouse scroll
     kt["U1-Up"] = MouseWheel(1.0)
