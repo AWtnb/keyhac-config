@@ -16,7 +16,7 @@ def set_status(status: bool) -> bool:
 
 class SKKKey(StrEnum):
     toggle_vk = "(243)"
-    kata = "Q"
+    kata = "C-I"
     kana = "C-J"
     halfkata = "C-O"
     latin = "S-L"

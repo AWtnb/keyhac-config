@@ -42,7 +42,7 @@ def bind(keymap, kt) -> None:
         "U1-OpenBracket": ["\uff3b", "\uff3d"],  # FULLWIDTH SQUARE BRACKET ［］
     }.items():
         kt[key] = base_sender.invoke(
-            ime.to_skk_full_latin,
+            ime.to_skk_kana,
             *pair,
             "Left",
             ime.SKKKey.kana,
