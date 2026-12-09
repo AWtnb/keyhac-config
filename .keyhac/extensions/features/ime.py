@@ -1,8 +1,7 @@
 import lib.ime as ime_tool
 
 
-def bind(keymap, kt) -> None:
-    ime_tool.setup(keymap)
+def bind(_keymap, kt) -> None:
     for key, func in {
         "U1-J": ime_tool.to_skk_kana,
         "U0-F7": ime_tool.to_skk_kata,

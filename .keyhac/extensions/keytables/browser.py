@@ -4,9 +4,6 @@ from lib._common import delay
 
 
 def bind(keymap) -> None:
-    sender.setup(keymap)
-    ime.setup(keymap)
-
     kt = keymap.define_keytable(app="chrome|Google Chrome|firefox|Safari")
 
     kt["LC-LS-W"] = "A-Left"

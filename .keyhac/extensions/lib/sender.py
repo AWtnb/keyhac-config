@@ -9,7 +9,6 @@ from ._common import CallbackFunc, delay
 def setup(_keymap) -> None:
     global keymap  # ty: ignore[unresolved-global]
     keymap = _keymap
-    ime_tool.setup(keymap)
 
 
 def send_keys(*keys: str) -> None:

@@ -9,7 +9,6 @@ from ._common import delay
 def setup(_keymap) -> None:
     global keymap  # ty: ignore[unresolved-global]
     keymap = _keymap
-    sender.setup(keymap)
 
 
 def get_string() -> str:

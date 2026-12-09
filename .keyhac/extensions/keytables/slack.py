@@ -2,9 +2,6 @@ from lib import ime, sender
 
 
 def bind(keymap) -> None:
-    sender.setup(keymap)
-    ime.setup(keymap)
-
     kt = keymap.define_keytable(app="slack.exe", class_name="Chrome_WidgetWin_1")
 
     kt["C-K"] = sender.SendThen(ime.disable_ime, ["C-K"], 60)

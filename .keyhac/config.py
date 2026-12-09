@@ -1,5 +1,6 @@
 import features  # ty: ignore[unresolved-import]
 import keytables  # ty: ignore[unresolved-import]
+import lib  # ty: ignore[unresolved-import]
 
 
 def configure(keymap) -> None:
@@ -16,6 +17,8 @@ def configure(keymap) -> None:
     # clipboard history
     keymap.clipboard_history.max_items = 500
     keymap.clipboard_history.max_data_size = 10 * 1024 * 1024
+
+    lib.setup(keymap)
 
     # key bingings for every window
     kt_global = keymap.define_keytable(focus_path_pattern="*")

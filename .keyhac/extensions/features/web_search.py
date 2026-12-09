@@ -35,7 +35,6 @@ MAPPING = {
 
 
 def bind(keymap, kt) -> None:
-    clipboard.setup(keymap)
 
     def build_web_searcher(
         uri: str, strict: bool = False, omit_hiragana: bool = False

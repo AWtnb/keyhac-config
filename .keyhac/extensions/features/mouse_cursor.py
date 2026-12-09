@@ -2,7 +2,6 @@ from lib import mouse_cursor
 
 
 def bind(keymap, kt) -> None:
-    mouse_cursor.setup(keymap)
 
     def fetch_cursor() -> None:
         wnd = keymap.get_active_window()

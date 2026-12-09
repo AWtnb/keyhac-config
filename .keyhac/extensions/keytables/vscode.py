@@ -2,8 +2,6 @@ from lib import ime, sender
 
 
 def bind(keymap) -> None:
-    sender.setup(keymap)
-
     kt = keymap.define_keytable(app="Code.exe")
     kt["U0-Slash"] = "C-Slash", "A-S-Down", "C-Slash"
 

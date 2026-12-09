@@ -2,7 +2,6 @@ from lib import sender
 
 
 def bind(keymap) -> None:
-    sender.setup(keymap)
     kt = keymap.define_keytable(app="excel.exe")
 
     def select_all() -> None:

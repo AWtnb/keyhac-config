@@ -12,9 +12,7 @@ from lib.text_utils.misc import (
 )
 
 
-def bind(keymap, kt) -> None:
-
-    clipboard.setup(keymap)
+def bind(_keymap, kt) -> None:
 
     kt["U0-V"] = clipboard.Paste()
 

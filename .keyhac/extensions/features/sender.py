@@ -1,9 +1,7 @@
 from lib import ime, sender
 
 
-def bind(keymap, kt) -> None:
-    ime.setup(keymap)
-    sender.setup(keymap)
+def bind(_keymap, kt) -> None:
 
     base_sender = sender.SKKSender()
     kt["U1-4"] = base_sender.under_convmode("S-4", "Tab")
