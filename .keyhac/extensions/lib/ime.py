@@ -24,7 +24,6 @@ class SKKKey(StrEnum):
     reconv = "LWin-Slash"
     abbrev = "Slash"
     convpoint = "S-0"
-    jlatin = "S-Q"
     affix = "S-Period"
 
 
@@ -76,10 +75,6 @@ def to_skk_kata() -> bool:
 
 def to_skk_half_kata() -> bool:
     return _send_ime_sequence(SKKKey.halfkata)
-
-
-def to_skk_full_latin() -> bool:
-    return _send_ime_sequence(SKKKey.jlatin)
 
 
 def start_skk_conv() -> bool:

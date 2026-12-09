@@ -27,7 +27,7 @@ def bind(keymap, kt) -> None:
         "S-U0-Comma": "\uff0c",  # FULLWIDTH COMMA
         "S-U0-Period": "\uff0e",  # FULLWIDTH PERIOD
     }.items():
-        kt[key] = base_sender.invoke(ime.to_skk_full_latin, symbol, ime.SKKKey.kana)
+        kt[key] = base_sender.invoke(ime.to_skk_kana, symbol, ime.SKKKey.kana)
 
     for key, pair in {
         "U0-8": ["\u300e", "\u300f"],  # WHITE CORNER BRACKET 『』
@@ -59,9 +59,8 @@ def bind(keymap, kt) -> None:
         "U0-Comma": ("Comma",),
         "U0-Period": ("Period",),
         "S-U0-Enter": ("U-Shift", "Period"),
-        "S-U0-8": ("U-Shift", "Minus", "Space", ime.SKKKey.toggle_vk),
-        "U1-1": ("1.", "Space", ime.SKKKey.toggle_vk),
-        "S-U0-SemiColon": ("U-Shift", "SemiColon"),
+        "S-U0-8": ("U-Shift", "Minus", "Space"),
+        "S-U0-9": ("1.", "Space"),
         "U0-T": ("</>", "Left", "S-Left"),
     }.items():
         kt[key] = direct_sender.invoke(*sent)
@@ -69,7 +68,6 @@ def bind(keymap, kt) -> None:
     for key, circumfix in {
         "U0-CloseBracket": ["[", "]"],
         "U1-9": ["(", ")"],
-        "S-U0-9": ['("', '")'],
         "U1-CloseBracket": ["{", "}"],
     }.items():
         _, suffix = circumfix
