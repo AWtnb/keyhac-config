@@ -57,8 +57,8 @@ def bind(_keymap, kt) -> None:
         "U0-Comma": ("Comma",),
         "U0-Period": ("Period",),
         "S-U0-Enter": ("U-Shift", "Period"),
-        "S-U0-8": ("U-Shift", "Minus", "Space"),
-        "S-U0-9": ("1.", "Space"),
+        "S-U0-7": ("1.", "Space"),
+        "S-U0-8": ("Minus", "Space"),
         "U0-T": ("</>", "Left", "S-Left"),
     }.items():
         kt[key] = direct_sender.invoke(*sent)
