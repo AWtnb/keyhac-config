@@ -3,9 +3,12 @@ from lib import ime, sender
 
 def bind(_keymap, kt) -> None:
 
-    base_sender = sender.SKKSender()
-    kt["U1-4"] = base_sender.under_convmode("S-4", "Tab")
-    kt["U0-P"] = base_sender.under_kanamode("・")
+    kana_sender = sender.KanaSender()
+    conv_sender = sender.ConvSender()
+    direct_sender = sender.DirectSender()
+
+    kt["U1-4"] = conv_sender("S-4", "Tab")
+    kt["U0-P"] = kana_sender("・")
 
     kt["Yen"] = sender.SendThen(ime.disable_ime, ["Yen"])
     kt["U0-AtMark"] = sender.SendThen(
@@ -25,7 +28,7 @@ def bind(_keymap, kt) -> None:
         "S-U0-Comma": "\uff0c",  # FULLWIDTH COMMA
         "S-U0-Period": "\uff0e",  # FULLWIDTH PERIOD
     }.items():
-        kt[key] = base_sender.under_kanamode(symbol, ime.SKKKey.kana)
+        kt[key] = kana_sender(symbol)
 
     for key, pair in {
         "U0-8": ["\u300e", "\u300f"],  # WHITE CORNER BRACKET 『』
@@ -39,9 +42,8 @@ def bind(_keymap, kt) -> None:
         "U1-T": ["\u3014", "\u3015"],  # TORTOISE BRACKET 〔〕
         "U1-OpenBracket": ["\uff3b", "\uff3d"],  # FULLWIDTH SQUARE BRACKET ［］
     }.items():
-        kt[key] = base_sender.under_kanamode(*pair, "Left")
+        kt[key] = kana_sender(*pair, "Left")
 
-    direct_sender = sender.DirectSender()
     for key, sent in {
         "Decimal": ("Period",),
         "U0-1": ("S-1",),
@@ -56,7 +58,7 @@ def bind(_keymap, kt) -> None:
         "S-U0-8": ("Minus", "Space"),
         "U0-T": ("</>", "Left", "S-Left"),
     }.items():
-        kt[key] = direct_sender.invoke(*sent)
+        kt[key] = direct_sender(*sent)
 
     for key, circumfix in {
         "U0-CloseBracket": ["[", "]"],
@@ -65,4 +67,4 @@ def bind(_keymap, kt) -> None:
     }.items():
         _, suffix = circumfix
         sequence = circumfix + ["Left"] * len(suffix)
-        kt[key] = direct_sender.invoke(*sequence)
+        kt[key] = direct_sender(*sequence)

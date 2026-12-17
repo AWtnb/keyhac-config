@@ -44,31 +44,40 @@ class SKKSender:
     def __init__(self, inter_stroke_pause: int = 0) -> None:
         self._inter_stroke_pause = inter_stroke_pause
 
-    def _build_sender(
-        self, mode_setter: Callable[[], bool], *sequence: str
-    ) -> CallbackFunc:
+    def _set_mode(self) -> bool:
+        raise NotImplementedError
+
+    def __call__(self, *sequence: str) -> CallbackFunc:
 
         def _sender() -> None:
-            if mode_setter():
+            if self._set_mode():
                 _send_sequence(self._inter_stroke_pause, *sequence)
+                self._post_process()
 
         return _sender
 
-    def under_kanamode(self, *sequence: str) -> CallbackFunc:
-        sender = self._build_sender(ime_tool.to_skk_kana, *sequence)
-        return sender
+    def _post_process(self) -> None:
+        return
 
-    def under_latinmode(self, *sequence: str) -> CallbackFunc:
-        sender = self._build_sender(ime_tool.to_skk_latin, *sequence)
-        return sender
 
-    def under_convmode(self, *sequence: str) -> CallbackFunc:
-        sender = self._build_sender(ime_tool.start_skk_conv, *sequence)
-        return sender
+class KanaSender(SKKSender):
+    def _set_mode(self) -> bool:
+        return ime_tool.to_skk_kana()
 
-    def without_mode(self, *sequence: str) -> CallbackFunc:
-        sender = self._build_sender(ime_tool.disable_ime, *sequence)
-        return sender
+
+class LatinSender(SKKSender):
+    def _set_mode(self) -> bool:
+        return ime_tool.to_skk_latin()
+
+
+class ConvSender(SKKSender):
+    def _set_mode(self) -> bool:
+        return ime_tool.start_skk_conv()
+
+
+class DirectSender(SKKSender):
+    def _set_mode(self) -> bool:
+        return ime_tool.disable_ime()
 
 
 class SendThen(ThreadedAction):
@@ -87,12 +96,3 @@ class SendThen(ThreadedAction):
 
     def finished(self, _) -> None:
         self.deferred()
-
-
-class DirectSender:
-    def __init__(self, inter_stroke_pause: int = 0) -> None:
-        self.skk = SKKSender(inter_stroke_pause)
-
-    def invoke(self, *sequence: str) -> CallbackFunc:
-        seq = list(sequence)
-        return self.skk._build_sender(ime_tool.disable_ime, *seq)

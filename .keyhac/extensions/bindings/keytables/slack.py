@@ -7,5 +7,6 @@ def bind(keymap) -> None:
     kt["C-K"] = sender.SendThen(ime.disable_ime, ["C-K"], 60)
     kt["F3"] = kt["C-K"]
     kt["C-E"] = kt["C-K"]
-    kt["F1"] = sender.DirectSender().invoke("S-SemiColon", "Colon")
-    kt["C-O"] = sender.DirectSender().invoke("C-O")
+    direct_sender = sender.DirectSender()
+    kt["F1"] = direct_sender("S-SemiColon", "Colon")
+    kt["C-O"] = direct_sender("C-O")

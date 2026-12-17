@@ -8,5 +8,6 @@ def bind(keymap) -> None:
         )
     )
 
+    direct_sender = sender.DirectSender()
     for key in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
-        kt[key] = sender.DirectSender().invoke(key)
+        kt[key] = direct_sender(key)

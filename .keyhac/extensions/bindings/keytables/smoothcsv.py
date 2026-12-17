@@ -5,7 +5,9 @@ from lib._common import delay
 
 def bind(keymap) -> None:
     kt = keymap.define_keytable(app="smoothcsv-app")
-    kt["S-Space"] = sender.DirectSender().invoke("S-Space")
+
+    direct_sender = sender.DirectSender()
+    kt["S-Space"] = direct_sender("S-Space")
 
     def _unselect(_) -> None:
         sender.send_keys("Up", "Down")
