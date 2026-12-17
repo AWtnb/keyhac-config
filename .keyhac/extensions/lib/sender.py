@@ -39,12 +39,8 @@ class SKKSender:
         def _sender() -> None:
             if self._set_mode():
                 _send_sequence(self._inter_stroke_pause, *sequence)
-                self._post_process()
 
         return _sender
-
-    def _post_process(self) -> None:
-        return
 
 
 class KanaSender(SKKSender):

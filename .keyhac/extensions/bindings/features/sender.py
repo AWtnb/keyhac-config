@@ -5,7 +5,7 @@ def bind(_keymap, kt) -> None:
 
     kana_sender = sender.KanaSender()
     conv_sender = sender.ConvSender()
-    direct_sender = sender.DirectSender()
+    latin_sender = sender.LatinSender()
 
     kt["U1-4"] = conv_sender("S-4", "Tab")
     kt["U0-P"] = kana_sender("・")
@@ -20,7 +20,6 @@ def bind(_keymap, kt) -> None:
 
     # select-to-left with ime control
     kt["U1-B"] = sender.SendThen(ime.enable_ime, ["S-Left"])
-    kt["LS-U1-B"] = sender.SendThen(ime.enable_ime, ["S-Right"])
     kt["U1-Space"] = sender.SendThen(ime.enable_ime, ["C-S-Left"])
 
     for key, symbol in {
@@ -45,20 +44,19 @@ def bind(_keymap, kt) -> None:
         kt[key] = kana_sender(*pair, "Left")
 
     for key, sent in {
-        "Decimal": ("Period",),
-        "U0-1": ("S-1",),
-        "U0-Colon": ("Colon",),
-        "U0-Slash": ("Slash",),
-        "U1-Minus": ("Minus",),
-        "LC-U0-U": ("Minus",),
-        "U0-Comma": ("Comma",),
-        "U0-Period": ("Period",),
-        "S-U0-Enter": ("U-Shift", "Period"),
-        "S-U0-7": ("1.", "Space"),
-        "S-U0-8": ("Minus", "Space"),
-        "U0-T": ("</>", "Left", "S-Left"),
+        "Decimal": ["Period"],
+        "U0-Colon": ["Colon"],
+        "U0-Slash": ["Slash"],
+        "U1-Minus": ["Minus"],
+        "U0-Comma": ["Comma"],
+        "U0-Period": ["Period"],
+        "S-U0-Enter": ["U-Shift", "Period"],
+        "S-U0-7": ["1.", "Space"],
+        "S-U0-8": ["Minus", "Space"],
+        "U0-T": ["</>", "Left", "S-Left"],
+        "U0-1": ["S-1"],
     }.items():
-        kt[key] = direct_sender(*sent)
+        kt[key] = latin_sender(*sent)
 
     for key, circumfix in {
         "U0-CloseBracket": ["[", "]"],
@@ -67,4 +65,4 @@ def bind(_keymap, kt) -> None:
     }.items():
         _, suffix = circumfix
         sequence = circumfix + ["Left"] * len(suffix)
-        kt[key] = direct_sender(*sequence)
+        kt[key] = latin_sender(*sequence)
