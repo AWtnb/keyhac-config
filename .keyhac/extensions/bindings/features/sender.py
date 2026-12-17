@@ -25,7 +25,7 @@ def bind(_keymap, kt) -> None:
         "S-U0-Comma": "\uff0c",  # FULLWIDTH COMMA
         "S-U0-Period": "\uff0e",  # FULLWIDTH PERIOD
     }.items():
-        kt[key] = base_sender.invoke(ime.to_skk_kana, symbol, ime.SKKKey.kana)
+        kt[key] = base_sender.under_kanamode(symbol, ime.SKKKey.kana)
 
     for key, pair in {
         "U0-8": ["\u300e", "\u300f"],  # WHITE CORNER BRACKET 『』
@@ -39,12 +39,7 @@ def bind(_keymap, kt) -> None:
         "U1-T": ["\u3014", "\u3015"],  # TORTOISE BRACKET 〔〕
         "U1-OpenBracket": ["\uff3b", "\uff3d"],  # FULLWIDTH SQUARE BRACKET ［］
     }.items():
-        kt[key] = base_sender.invoke(
-            ime.to_skk_kana,
-            *pair,
-            "Left",
-            ime.SKKKey.kana,
-        )
+        kt[key] = base_sender.under_kanamode(*pair, "Left")
 
     direct_sender = sender.DirectSender()
     for key, sent in {
