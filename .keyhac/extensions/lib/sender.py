@@ -27,19 +27,6 @@ def _send_sequence(inter_stroke_pause: int, *sequence: str) -> None:
                 ctx.send_text(key)
 
 
-# class Sender:
-#     def __init__(self, inter_stroke_pause: int = 0, *sequence: str) -> None:
-#         self._inter_stroke_pause = inter_stroke_pause
-#         self._sequence = sequence
-
-#     def __call__(self) -> None:
-#         origin = ime_tool.get_status()
-#         ime_tool.disable_ime()
-#         _send_sequence(self._inter_stroke_pause, *self._sequence)
-#         if origin:
-#             ime_tool.to_skk_kana()
-
-
 class SKKSender:
     def __init__(self, inter_stroke_pause: int = 0) -> None:
         self._inter_stroke_pause = inter_stroke_pause
@@ -77,7 +64,7 @@ class ConvSender(SKKSender):
 
 class DirectSender(SKKSender):
     def _set_mode(self) -> bool:
-        return ime_tool.disable_ime()
+        return ime_tool.turn_off_skk()
 
 
 class SendThen(ThreadedAction):

@@ -15,7 +15,7 @@ def set_status(status: bool) -> bool:
 
 
 class SKKKey(StrEnum):
-    toggle_vk = "(243)"
+    toggle = "(243)"
     kata = "C-I"
     kana = "C-J"
     halfkata = "C-O"
@@ -55,6 +55,10 @@ def _send_ime_sequence(*seq: str) -> bool:
                 ctx.send_key(key)
         return True
     return False
+
+
+def turn_off_skk() -> bool:
+    return _send_ime_sequence(SKKKey.toggle)
 
 
 def to_skk_kana() -> bool:
