@@ -1,5 +1,6 @@
-import features  # ty: ignore[unresolved-import]
-import lib  # ty: ignore[unresolved-import]
+import features  # ty: ignore[import-not-found]
+import lib  # ty: ignore[import-not-found]
+from keyrate import set_keyrate  # ty: ignore[import-not-found]
 
 
 def configure(keymap) -> None:
@@ -19,3 +20,7 @@ def configure(keymap) -> None:
 
     lib.setup(keymap)
     features.setup(keymap)
+
+    # keyrate
+    if keymap.platform == "windows":
+        set_keyrate(delay_ms=180, repeat_ms=14)
