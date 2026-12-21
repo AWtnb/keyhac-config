@@ -1,5 +1,3 @@
-import webbrowser
-
 from keyhac import ShowClipboardTools  # ty: ignore[unresolved-import]
 from lib import clipboard
 from lib.text_utils.commands import CLIPBOARD_FORMAT_COMMANDS
@@ -65,14 +63,6 @@ def bind(_keymap, kt) -> None:
     # paste as fullwidth / halfwidth
     kt["U1-W"] = clipboard.Paste(format_func=lambda s: to_full_letter(s, True))
     kt["LS-U1-W"] = clipboard.Paste(format_func=lambda s: to_half_letter(s, True))
-
-    def open_selected_url(url: str) -> None:
-        try:
-            webbrowser.open(url.strip())
-        except Exception as e:  # noqa: BLE001
-            print(e)
-
-    kt["C-U0-O"] = clipboard.CopyThen(open_selected_url)
 
     CLIPBOAR_TOOL_MENU = [
         ("", name, func) for name, func in CLIPBOARD_FORMAT_COMMANDS.items()

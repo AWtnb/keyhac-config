@@ -1,24 +1,24 @@
 from . import (
-    clipboard,
+    app_switcher,
     core,
+    cursor_motion,
     ime,
-    mouse_cursor,
-    sender,
+    pasting,
+    sending,
+    tiling,
     web_search,
-    wnd_activate,
-    wnd_snap,
 )
 
 
 def setup(keymap, kt) -> None:
     for module in [
+        app_switcher,
         core,
-        clipboard,
+        cursor_motion,
         ime,
-        sender,
-        mouse_cursor,
+        pasting,
+        sending,
+        tiling,
         web_search,
-        wnd_activate,
-        wnd_snap,
     ]:
         module.bind(keymap, kt)

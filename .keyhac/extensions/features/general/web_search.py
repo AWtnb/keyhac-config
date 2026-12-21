@@ -1,5 +1,6 @@
 import re
 import urllib.parse
+import webbrowser
 from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
@@ -121,3 +122,11 @@ def bind(keymap, kt) -> None:
                     ctx.send_key("C-T")
 
     kt["U0-Q"] = SearchOnBrowser()
+
+    def open_selected_url(url: str) -> None:
+        try:
+            webbrowser.open(url.strip())
+        except Exception as e:  # noqa: BLE001
+            print(e)
+
+    kt["C-U0-O"] = clipboard.CopyThen(open_selected_url)

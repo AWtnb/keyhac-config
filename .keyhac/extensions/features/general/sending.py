@@ -1,4 +1,4 @@
-from lib import ime, sender
+from lib import sender, skk
 
 
 def bind(_keymap, kt) -> None:
@@ -10,17 +10,17 @@ def bind(_keymap, kt) -> None:
     kt["U1-4"] = conv_sender("S-4", "Tab")
     kt["U0-P"] = kana_sender("・")
 
-    kt["Yen"] = sender.SendThen(ime.disable_ime, ["Yen"])
+    kt["Yen"] = sender.SendThen(skk.disable_ime, ["Yen"])
     kt["U0-AtMark"] = sender.SendThen(
-        ime.disable_ime, ["LS-AtMark", "LS-AtMark", "Left"]
+        skk.disable_ime, ["LS-AtMark", "LS-AtMark", "Left"]
     )
     kt["U0-5"] = sender.SendThen(
-        ime.disable_ime, ["S-7", "S-5", "S-5", "S-7", "Left", "Left"]
+        skk.disable_ime, ["S-7", "S-5", "S-5", "S-7", "Left", "Left"]
     )
 
     # select-to-left with ime control
-    kt["U1-B"] = sender.SendThen(ime.enable_ime, ["S-Left"])
-    kt["U1-Space"] = sender.SendThen(ime.enable_ime, ["C-S-Left"])
+    kt["U1-B"] = sender.SendThen(skk.enable_ime, ["S-Left"])
+    kt["U1-Space"] = sender.SendThen(skk.enable_ime, ["C-S-Left"])
 
     for key, symbol in {
         "S-U0-Colon": "\uff1a",  # FULLWIDTH COLON

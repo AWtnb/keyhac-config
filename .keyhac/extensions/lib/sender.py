@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 from keyhac import ThreadedAction  # ty: ignore[unresolved-import]
 
-from . import ime as ime_tool
+from . import skk
 from ._common import CallbackFunc, delay
 
 
@@ -45,22 +45,22 @@ class SKKSender:
 
 class KanaSender(SKKSender):
     def _set_mode(self) -> bool:
-        return ime_tool.to_skk_kana()
+        return skk.to_skk_kana()
 
 
 class LatinSender(SKKSender):
     def _set_mode(self) -> bool:
-        return ime_tool.to_skk_latin()
+        return skk.to_skk_latin()
 
 
 class ConvSender(SKKSender):
     def _set_mode(self) -> bool:
-        return ime_tool.start_skk_conv()
+        return skk.start_skk_conv()
 
 
 class DirectSender(SKKSender):
     def _set_mode(self) -> bool:
-        return ime_tool.turn_off_skk()
+        return skk.turn_off_skk()
 
 
 class SendThen(ThreadedAction):

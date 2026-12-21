@@ -1,4 +1,4 @@
-from lib import ime, sender
+from lib import sender, skk
 
 
 def bind(keymap) -> None:
@@ -23,4 +23,4 @@ def bind(keymap) -> None:
         "C-S-Enter",
         "S-Enter",
     ]:
-        kt[key] = sender.SendThen(ime.disable_ime, [key])
+        kt[key] = sender.SendThen(skk.disable_ime, [key])

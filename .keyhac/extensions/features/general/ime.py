@@ -1,17 +1,17 @@
-import lib.ime as ime_tool
+from lib import skk
 
 
 def bind(_keymap, kt) -> None:
     for key, func in {
-        "U1-J": ime_tool.to_skk_kana,
-        "U0-F7": ime_tool.to_skk_kata,
-        "U0-O": ime_tool.to_skk_half_kata,
-        "U0-F8": ime_tool.to_skk_half_kata,
-        "U0-F": ime_tool.disable_ime,
-        "LS-U0-F": ime_tool.to_skk_kana,
-        "S-U1-J": ime_tool.to_skk_latin,
-        "U1-I": ime_tool.reconvert_with_skk,
-        "O-(236)": ime_tool.to_skk_abbrev,
-        "U1-U": ime_tool.start_skk_conv_suffix,
+        "U1-J": skk.to_skk_kana,
+        "U0-F7": skk.to_skk_kata,
+        "U0-O": skk.to_skk_half_kata,
+        "U0-F8": skk.to_skk_half_kata,
+        "U0-F": skk.disable_ime,
+        "LS-U0-F": skk.to_skk_kana,
+        "S-U1-J": skk.to_skk_latin,
+        "U1-I": skk.reconvert_with_skk,
+        "O-(236)": skk.to_skk_abbrev,
+        "U1-U": skk.start_skk_conv_suffix,
     }.items():
         kt[key] = func

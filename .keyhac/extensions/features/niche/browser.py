@@ -1,5 +1,5 @@
 from keyhac import ThreadedAction  # ty: ignore[unresolved-import]
-from lib import ime, sender
+from lib import sender, skk
 from lib._common import delay
 
 
@@ -10,7 +10,7 @@ def bind(keymap) -> None:
 
     for k in ["F", "K", "L"]:
         key = f"LC-{k}"
-        kt[key] = sender.SendThen(ime.disable_ime, [key], 40)
+        kt[key] = sender.SendThen(skk.disable_ime, [key], 40)
 
     class LazyBookmark(ThreadedAction):
         def run(self):
