@@ -1,4 +1,4 @@
-import bindings  # ty: ignore[unresolved-import]
+import features  # ty: ignore[unresolved-import]
 import lib  # ty: ignore[unresolved-import]
 
 
@@ -18,4 +18,4 @@ def configure(keymap) -> None:
     keymap.clipboard_history.max_data_size = 10 * 1024 * 1024
 
     lib.setup(keymap)
-    bindings.setup(keymap)
+    features.setup(keymap)
