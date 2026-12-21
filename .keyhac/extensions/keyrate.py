@@ -40,7 +40,7 @@ def set_keyrate(delay_ms: int, repeat_ms: int) -> None:
     ]
     spi.restype = wintypes.BOOL
 
-    if not spi(SPI_SETFILTERKEYS, 0, ctypes.byref(fk), 0):
+    if not spi(SPI_SETFILTERKEYS, fk.cbSize, ctypes.byref(fk), 0):
         raise ctypes.WinError(ctypes.get_last_error())
 
     print(f"Keyrate set: delay_ms={delay_ms}, repeat_ms={repeat_ms}")
