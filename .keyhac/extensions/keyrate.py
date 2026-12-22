@@ -20,7 +20,7 @@ SPI_SETFILTERKEYS = 0x0033
 FKF_FILTERKEYSON = 0x0001
 FKF_AVAILABLE = 0x0002
 
-_EXIT_MARKER = Path.home() / ".keyhac" / "keyrate-atexit.pid"
+EXIT_MARKER_PATH = Path.home() / ".keyhac" / "keyrate-atexit.pid"
 
 
 def _apply_filterkeys(settings):
@@ -46,20 +46,20 @@ def restore_default_keyrate():
     _apply_filterkeys(settings)
 
     try:
-        _EXIT_MARKER.unlink()
+        EXIT_MARKER_PATH.unlink()
     except FileNotFoundError:
         pass
 
 
 def register_keyrate_cleanup():
-    _EXIT_MARKER.parent.mkdir(parents=True, exist_ok=True)
+    EXIT_MARKER_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    if _EXIT_MARKER.exists():
-        saved_pid = int(_EXIT_MARKER.read_text(encoding="ascii"))
+    if EXIT_MARKER_PATH.exists():
+        saved_pid = int(EXIT_MARKER_PATH.read_text(encoding="ascii"))
         if saved_pid == os.getpid():
             return  # 同じ Keyhac プロセスでは登録済み
 
-    _EXIT_MARKER.write_text(str(os.getpid()), encoding="ascii")
+    EXIT_MARKER_PATH.write_text(str(os.getpid()), encoding="ascii")
     atexit.register(restore_default_keyrate)
 
 
