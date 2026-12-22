@@ -41,7 +41,7 @@ def _apply_filterkeys(settings):
 def restore_default_keyrate():
     settings = FILTERKEYS()
     settings.cbSize = ctypes.sizeof(FILTERKEYS)
-    settings.dwFlags = 0  # FilterKeys を無効化
+    settings.dwFlags = 0  # disable FilterKeys
 
     _apply_filterkeys(settings)
 
@@ -57,7 +57,7 @@ def register_keyrate_cleanup():
     if EXIT_MARKER_PATH.exists():
         saved_pid = int(EXIT_MARKER_PATH.read_text(encoding="ascii"))
         if saved_pid == os.getpid():
-            return  # 同じ Keyhac プロセスでは登録済み
+            return  # Already registered in the same Keyhac process
 
     EXIT_MARKER_PATH.write_text(str(os.getpid()), encoding="ascii")
     atexit.register(restore_default_keyrate)
