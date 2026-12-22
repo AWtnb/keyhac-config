@@ -3,3 +3,4 @@ keyhac.ini
 .venv
 clipboard.json
 .keyhac/settings.json
+.pid
