@@ -39,6 +39,10 @@ SINGLE_KEY_MAPPING: dict[str, LaunchEntry] = {
         "WindowsTerminal",
         "wt.exe",
     ),
+    "LC-LA-AtMark": LaunchEntry(
+        "Code",
+        None,
+    ),
 }
 
 
