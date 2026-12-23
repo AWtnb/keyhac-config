@@ -43,4 +43,4 @@ def bind(keymap, kt) -> None:
 
         mouse_cursor.set_position(*candidates[idx])
 
-    kt["O-RCtrl"] = snap_cycle
+    kt["C-RShift"] = snap_cycle
