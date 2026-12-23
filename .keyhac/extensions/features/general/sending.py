@@ -5,7 +5,7 @@ def bind(_keymap, kt) -> None:
 
     kana_sender = sender.KanaSender()
     conv_sender = sender.ConvSender()
-    latin_sender = sender.LatinSender()
+    direct_sender = sender.DirectSender()
 
     kt["U1-4"] = conv_sender("S-4", "Tab")
     kt["U0-P"] = kana_sender("・")
@@ -56,7 +56,7 @@ def bind(_keymap, kt) -> None:
         "U0-T": ["</>", "Left", "S-Left"],
         "U0-1": ["S-1"],
     }.items():
-        kt[key] = latin_sender(*sent)
+        kt[key] = direct_sender(*sent)
 
     for key, circumfix in {
         "U0-CloseBracket": ["[", "]"],
@@ -65,4 +65,4 @@ def bind(_keymap, kt) -> None:
     }.items():
         _, suffix = circumfix
         sequence = circumfix + ["Left"] * len(suffix)
-        kt[key] = latin_sender(*sequence)
+        kt[key] = direct_sender(*sequence)
