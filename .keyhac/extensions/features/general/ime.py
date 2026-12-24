@@ -12,6 +12,5 @@ def bind(_keymap, kt) -> None:
         "S-U1-J": skk.to_skk_latin,
         "U1-I": skk.reconvert_with_skk,
         "O-(236)": skk.to_skk_abbrev,
-        "U1-U": skk.start_skk_conv_suffix,
     }.items():
         kt[key] = func

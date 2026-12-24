@@ -7,7 +7,8 @@ def bind(_keymap, kt) -> None:
     conv_sender = sender.ConvSender()
     direct_sender = sender.DirectSender()
 
-    kt["U1-4"] = conv_sender("S-4", "Tab")
+    kt["U1-U"] = conv_sender(skk.SKK_AFFIX)
+
     kt["U0-P"] = kana_sender("・")
 
     kt["Yen"] = sender.SendThen(skk.disable_ime, ["Yen"])
