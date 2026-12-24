@@ -7,7 +7,7 @@ def bind(_keymap, kt) -> None:
     conv_sender = sender.ConvSender()
     direct_sender = sender.DirectSender()
 
-    kt["U1-U"] = conv_sender(skk.SKK_AFFIX)
+    kt["U1-U"] = conv_sender(skk.AFFIX_KEY)
 
     kt["U0-P"] = kana_sender("・")
 

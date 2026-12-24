@@ -11,16 +11,16 @@ def set_status(status: bool) -> bool:
     return keymap.set_ime_status(status)
 
 
-SKK_TOGGLE_IME = "(243)"
-SKK_KANA = "C-J"
-SKK_KATAKANA = "C-I"
-SKK_HALF_KATA = "C-O"
-SKK_LATIN = "S-L"
-SKK_CANCEL = "Esc"
-SKK_RE_CONV = "LWin-Slash"
-SKKK_AVVREV = "Slash"
-SKK_CONV_START = "S-0"
-SKK_AFFIX = "S-Period"
+TOGGLE_IME_KEY = "(243)"
+KANA_KEY = "C-J"
+KATAKANA_KEY = "C-I"
+HALF_KATAKANA_KEY = "C-O"
+LATIN_KEY = "S-L"
+CANCEL_KEY = "Esc"
+RE_CONV_KEY = "LWin-Slash"
+AVVREV_KEY = "Slash"
+CONV_START_KEY = "S-0"
+AFFIX_KEY = "S-Period"
 
 
 def enable_ime() -> bool:
@@ -47,14 +47,14 @@ def _send_under_skk(*seq: str) -> bool:
     """
     if enable_ime():
         with keymap.get_input_context() as ctx:
-            for key in (SKK_KANA, *seq):
+            for key in (KANA_KEY, *seq):
                 ctx.send_key(key)
         return True
     return False
 
 
 def turn_off_skk() -> bool:
-    return _send_under_skk(SKK_TOGGLE_IME)
+    return _send_under_skk(TOGGLE_IME_KEY)
 
 
 def to_skk_kana() -> bool:
@@ -62,24 +62,24 @@ def to_skk_kana() -> bool:
 
 
 def to_skk_latin() -> bool:
-    return _send_under_skk(SKK_LATIN)
+    return _send_under_skk(LATIN_KEY)
 
 
 def to_skk_abbrev() -> bool:
-    return _send_under_skk(SKKK_AVVREV)
+    return _send_under_skk(AVVREV_KEY)
 
 
 def to_skk_kata() -> bool:
-    return _send_under_skk(SKK_KATAKANA)
+    return _send_under_skk(KATAKANA_KEY)
 
 
 def to_skk_half_kata() -> bool:
-    return _send_under_skk(SKK_HALF_KATA)
+    return _send_under_skk(HALF_KATAKANA_KEY)
 
 
 def start_skk_conv() -> bool:
-    return _send_under_skk(SKK_CONV_START)
+    return _send_under_skk(CONV_START_KEY)
 
 
 def reconvert_with_skk() -> bool:
-    return _send_under_skk(SKK_RE_CONV, SKK_CANCEL)
+    return _send_under_skk(RE_CONV_KEY, CANCEL_KEY)
